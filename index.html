@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adeshvar Mullath — AI & Data Engineer</title>
+<meta name="description" content="Adeshvar Mullath — AI engineer and data-focused developer in Milwaukee, WI. Production ML systems, data pipelines, and cloud infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10141D;
+    --panel: #161B27;
+    --ink: #E8E6E1;
+    --muted: #8B93A7;
+    --line: #232A3A;
+    --accent: #8FB4D9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Figtree', sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: 'Fira Code', monospace; font-size: 12.5px; color: var(--muted); }
+
+  .page { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top nav */
+  .topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 0;
+  }
+  .topnav .brand { font-family: 'Fira Code', monospace; font-size: 13.5px; color: var(--muted); }
+  .topnav nav { display: flex; gap: 22px; font-size: 14px; }
+  .topnav nav a { color: var(--muted); }
+  .topnav nav a:hover { color: var(--ink); text-decoration: none; }
+
+  /* Hero */
+  header { padding: 72px 0 72px; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-bottom: 36px;
+  }
+  .status .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #6FBF8E;
+    animation: pulse 2.4s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    line-height: 1.12;
+    letter-spacing: 0.005em;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede {
+    margin-top: 26px;
+    color: var(--muted);
+    max-width: 58ch;
+    font-size: 17.5px;
+  }
+  .lede strong { color: var(--ink); font-weight: 500; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .label {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 34px;
+  }
+
+  /* Project cards */
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 26px 26px 22px;
+    margin-bottom: 18px;
+    background: var(--panel);
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: #34405A; transform: translateY(-2px); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.55rem;
+  }
+  .card h3 a { color: var(--ink); }
+  .card h3 a:hover { color: var(--accent); text-decoration: none; }
+  .card .kind { font-family: 'Fira Code', monospace; font-size: 12.5px; color: var(--muted); }
+  .card p { color: #B4BAC9; font-size: 15.5px; margin-bottom: 12px; }
+  .card p:last-of-type { margin-bottom: 14px; }
+  .card .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .card .tags span {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3px 9px;
+  }
+
+  /* Skills */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 40px;
+  }
+  .skill-group h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .skill-group p {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  @media (max-width: 620px) {
+    .skill-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Experience list */
+  .exp {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px 28px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exp:last-of-type { border-bottom: none; }
+  .exp .when { font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .exp h3 { font-size: 16.5px; font-weight: 600; }
+  .exp .where { color: var(--muted); font-size: 14.5px; margin-bottom: 6px; }
+  .exp .what { color: #B4BAC9; font-size: 14.5px; }
+  @media (max-width: 560px) {
+    .exp { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* Education */
+  .edu { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .edu:last-of-type { border-bottom: none; }
+  .edu .school { color: var(--muted); font-size: 14.5px; }
+  .edu strong { font-weight: 600; font-size: 15.5px; display: block; }
+
+  /* Contact */
+  .contact p { color: var(--muted); max-width: 56ch; }
+  .contact .big-link {
+    display: inline-block;
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    color: var(--ink);
+    margin-top: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+    transition: border-color .2s, color .2s;
+    word-break: break-all;
+  }
+  .contact .big-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    text-decoration: none;
+  }
+  .contact .also { margin-top: 18px; display: flex; gap: 20px; font-size: 14.5px; flex-wrap: wrap; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 64px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  footer .social { display: flex; gap: 20px; font-size: 14.5px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topnav">
+    <span class="brand">adeshvar.mullath</span>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="status"><span class="dot" aria-hidden="true"></span> Open to AI engineering &amp; data roles</div>
+    <h1>Adeshvar Mullath builds AI systems that hold up <em>in production.</em></h1>
+    <p class="lede">I'm an engineer in Milwaukee working at the intersection of <strong>AI engineering and data</strong> — multi-agent RAG systems, event-driven pipelines, and the analytics that turn raw data into decisions. Four-plus years across ML deployment, automation, and cloud infrastructure means I don't just prototype models; I ship them on <strong>AWS with Terraform, monitoring, and access controls</strong> built in from day one.</p>
+  </header>
+
+  <section id="work">
+    <div class="label">Selected work</div>
+
+    <article class="card">
+      <div class="card-top">
+        <h3><a href="#">Enterprise Agentic AI Assistant</a></h3>
+        <span class="kind">ai engineering</span>
+      </div>
+      <p>A production-grade multi-agent RAG system that retrieves enterprise knowledge from a FAISS vector store and queries PostgreSQL in natural language, using LangChain and LangGraph for multi-step reasoning.</p>
+      <p>Deployed to AWS ECS Fargate on Terraform-provisioned infrastructure behind a JWT-secured Spring Boot + TypeScript API gateway — with role-scoped IAM policies, a React trace dashboard, and a LangSmith eval pipeline to keep answer quality measurable.</p>
+      <div class="tags"><span>langgraph</span><span>rag</span><span>faiss</span><span>aws-ecs</span><span>terraform</span><span>langsmith</span></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <h3><a href="#">Retail Sales &amp; Customer Intelligence</a></h3>
+        <span class="kind">data engineering &amp; analytics</span>
+      </div>
+      <p>Re-architected a local Python ETL script into a cloud-native, event-driven pipeline (S3 → Lambda → RDS PostgreSQL) orchestrated with Airflow, with a Kafka layer handling both batch and real-time processing on a 100K-order dataset.</p>
+      <p>Modeled 15+ SQL analyses — RFM segmentation, cohort retention — as versioned dbt models with data-quality tests, then built Power BI and Tableau dashboards and churn modeling that surfaced a 23% review-score drop caused by delivery delays.</p>
+      <div class="tags"><span>airflow</span><span>kafka</span><span>dbt</span><span>sql</span><span>power-bi</span><span>tableau</span></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <h3><a href="#">Hybrid Identity &amp; Access Management Lab</a></h3>
+        <span class="kind">infrastructure &amp; reliability</span>
+      </div>
+      <p>A hybrid identity environment — Windows Server AD synced to Microsoft Entra ID — modeling a 200-user financial institution, with an RBAC model enforcing least privilege across five business roles.</p>
+      <p>Automated the joiner–mover–leaver lifecycle in PowerShell with idempotent execution and structured audit logging, and built Python tooling that detects access anomalies (stale accounts, privileged-group drift, impossible-travel sign-ins via Microsoft Graph) with evidence mapped to NIST 800-53 controls.</p>
+      <div class="tags"><span>powershell</span><span>python</span><span>entra-id</span><span>rbac</span><span>ms-graph</span><span>nist-800-53</span></div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <div class="label">What I work with</div>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h3>AI &amp; ML systems</h3>
+        <p>LangChain, LangGraph, RAG architectures, FAISS, NLP model deployment, eval &amp; observability pipelines (LangSmith), training / inference workflows</p>
+      </div>
+      <div class="skill-group">
+        <h3>Data engineering &amp; analytics</h3>
+        <p>SQL, PostgreSQL, dbt, Apache Airflow, Kafka, ETL / event-driven pipelines, RFM &amp; cohort analysis, Power BI, Tableau</p>
+      </div>
+      <div class="skill-group">
+        <h3>Cloud &amp; infrastructure</h3>
+        <p>AWS (ECS Fargate, Lambda, S3, RDS, VPC, IAM, Secrets Manager), Terraform, Docker, Kubernetes, Jenkins, GitHub Actions, Linux &amp; Windows Server</p>
+      </div>
+      <div class="skill-group">
+        <h3>Languages &amp; frameworks</h3>
+        <p>Python, Java, Spring Boot, TypeScript, React, Angular, PowerShell, Bash, REST API design, OAuth2 / OIDC / JWT</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="label">Experience</div>
+
+    <div class="exp">
+      <div class="when">04/2026 — now</div>
+      <div>
+        <h3>System Analyst</h3>
+        <div class="where">Everbest Commercial Development · Wisconsin</div>
+        <div class="what">Evaluating end-to-end data flows across business systems, monitoring integrations and data integrity, and turning stakeholder requirements into technical specifications.</div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="when">08/2025 — 04/2026</div>
+      <div>
+        <h3>Software Engineer</h3>
+        <div class="where">Prowesys Inc · Remote</div>
+        <div class="what">Built Python automation and data workflows, plus REST API integrations with token-based auth, validation, retries, and robust error handling.</div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="when">09/2024 — 07/2025</div>
+      <div>
+        <h3>Software Developer Intern</h3>
+        <div class="where">TeleBright Software · Rockville, MD</div>
+        <div class="what">Built secure Java Spring Boot microservices and Angular frontends; automated deployments with Terraform, Docker, and Jenkins, cutting release cycles by 30%.</div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="when">05/2020 — 05/2022</div>
+      <div>
+        <h3>AI Engineer</h3>
+        <div class="where">RAKA Technologies · India</div>
+        <div class="what">Deployed ML and NLP models into production, built pipelines for training, evaluation, and inference, and added monitoring to keep model performance reliable.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="label">Education</div>
+    <div class="edu">
+      <div><strong>M.S. Computer Science</strong><span class="school">University of Wisconsin–Milwaukee</span></div>
+    </div>
+    <div class="edu">
+      <div><strong>B.S. Computer Science</strong><span class="school">SRM Institute of Science and Technology</span></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="label">Get in touch</div>
+    <p>Looking for AI engineering and data roles, and equally at home in software and reliability engineering. If you're building something where models, data, and infrastructure have to work together — let's talk.</p>
+    <a class="big-link" href="mailto:adeshmullath@gmail.com">adeshmullath@gmail.com</a>
+    <div class="also">
+      <a href="https://github.com/">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <span class="mono" style="font-size:14px">920-512-5848</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 Adeshvar Mullath · Milwaukee, WI</span>
+    <div class="social">
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
