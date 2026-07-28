@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Sales &amp; Customer Intelligence — Adeshvar Mullath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10141D; --panel: #161B27; --ink: #E8E6E1;
+    --muted: #8B93A7; --line: #232A3A; --accent: #8FB4D9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Figtree', sans-serif; font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: 'Fira Code', monospace; font-size: 12.5px; color: var(--muted); }
+  .page { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .topnav .brand { font-family: 'Fira Code', monospace; font-size: 13.5px; color: var(--muted); }
+  header { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+  .kind { font-family: 'Fira Code', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 18px; }
+  .summary { color: var(--muted); font-size: 17.5px; max-width: 56ch; }
+  .summary strong { color: var(--ink); font-weight: 500; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  .tags span { font-family: 'Fira Code', monospace; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 16px; }
+  section p { color: #B4BAC9; margin-bottom: 14px; }
+  section p:last-child { margin-bottom: 0; }
+  .flow {
+    font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin: 20px 0; overflow-x: auto; white-space: pre; line-height: 1.9;
+  }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .stat .n { font-family: 'Instrument Serif', serif; font-size: 1.7rem; color: var(--ink); }
+  .stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 560px) { .stat-row { grid-template-columns: 1fr; } }
+  footer { padding: 40px 0 64px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topnav">
+    <span class="brand">adeshvar.mullath</span>
+    <nav><a href="index.html">← Back to portfolio</a></nav>
+  </div>
+
+  <header>
+    <div class="kind">Case study · Data engineering &amp; analytics</div>
+    <h1>Retail Sales &amp; Customer Intelligence</h1>
+    <p class="summary">A local Python script re-architected into a <strong>cloud-native, event-driven analytics platform</strong> — from raw order events to versioned dbt models, dashboards, and churn insights the business could act on.</p>
+    <div class="tags"><span>aws-lambda</span><span>s3</span><span>rds-postgresql</span><span>airflow</span><span>kafka</span><span>dbt</span><span>sql</span><span>power-bi</span><span>tableau</span></div>
+    <p style="margin:20px 0 0"><a href="https://github.com/adeshvar/Retail_customer_intelligence">View the code on GitHub ↗</a></p>
+  </header>
+
+  <section>
+    <h2>The starting point</h2>
+    <p>The original pipeline was a single Python ETL script running on a local machine — fine for a one-off analysis, but unrepeatable, unmonitored, and unable to handle data arriving continuously. The project rebuilt it as a proper platform on a 100K-order retail dataset.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="n">100K</div><div class="l">orders processed</div></div>
+      <div class="stat"><div class="n">15+</div><div class="l">versioned dbt models</div></div>
+      <div class="stat"><div class="n">23%</div><div class="l">review-score drop traced to delivery delays</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pipeline architecture</h2>
+    <p>New order files landing in S3 trigger Lambda functions that validate and load data into RDS PostgreSQL — event-driven, so processing happens when data arrives rather than on a fragile schedule. Apache Airflow orchestrates the broader workflow and its dependencies, while a Kafka layer supports both batch and real-time paths so streaming events and bulk loads follow the same contracts.</p>
+    <div class="flow">order data → S3 (landing)
+           → Lambda (validate + load) → RDS PostgreSQL
+           → dbt (transform + test)   → analytics models
+           → Power BI / Tableau dashboards
+
+Kafka: batch + real-time ingestion lanes
+Airflow: orchestration + dependency management</div>
+  </section>
+
+  <section>
+    <h2>Analytics as code</h2>
+    <p>Rather than a folder of ad-hoc queries, the analysis layer is 15+ SQL models — RFM customer segmentation, cohort retention, revenue trends — versioned as dbt models with data-quality tests. Every metric has a defined lineage, and a failing test blocks bad data from reaching a dashboard.</p>
+  </section>
+
+  <section>
+    <h2>From data to decisions</h2>
+    <p>Power BI and Tableau dashboards sit on top of the modeled layer, and churn modeling connected operational performance to customer sentiment — most notably surfacing a 23% drop in review scores driven by delivery delays, turning a vague "customers seem unhappy" into a specific, fixable operational problem.</p>
+  </section>
+
+  <section>
+    <h2>What this project demonstrates</h2>
+    <p>The full data lifecycle: ingestion, orchestration, transformation, testing, and visualization — plus the judgment to treat analytics as engineered software with versioning and quality gates, not a pile of one-off scripts.</p>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 Adeshvar Mullath</span>
+    <a href="index.html">← Back to portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>

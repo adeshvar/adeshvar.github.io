@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hybrid Identity &amp; Access Management Lab — Adeshvar Mullath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10141D; --panel: #161B27; --ink: #E8E6E1;
+    --muted: #8B93A7; --line: #232A3A; --accent: #8FB4D9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Figtree', sans-serif; font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: 'Fira Code', monospace; font-size: 12.5px; color: var(--muted); }
+  .page { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .topnav .brand { font-family: 'Fira Code', monospace; font-size: 13.5px; color: var(--muted); }
+  header { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+  .kind { font-family: 'Fira Code', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 18px; }
+  .summary { color: var(--muted); font-size: 17.5px; max-width: 56ch; }
+  .summary strong { color: var(--ink); font-weight: 500; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  .tags span { font-family: 'Fira Code', monospace; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 16px; }
+  section p { color: #B4BAC9; margin-bottom: 14px; }
+  section p:last-child { margin-bottom: 0; }
+  .flow {
+    font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin: 20px 0; overflow-x: auto; white-space: pre; line-height: 1.9;
+  }
+  ul.clean { list-style: none; margin-top: 6px; }
+  ul.clean li { color: #B4BAC9; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li strong { color: var(--ink); font-weight: 600; }
+  footer { padding: 40px 0 64px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topnav">
+    <span class="brand">adeshvar.mullath</span>
+    <nav><a href="index.html">← Back to portfolio</a></nav>
+  </div>
+
+  <header>
+    <div class="kind">Case study · Infrastructure &amp; reliability</div>
+    <h1>Hybrid Identity &amp; Access Management Lab</h1>
+    <p class="summary">A complete hybrid identity environment modeling a <strong>200-user financial institution</strong> — Windows Server AD synced to Microsoft Entra ID — with automated user lifecycle, anomaly detection, and audit evidence mapped to NIST 800-53.</p>
+    <div class="tags"><span>windows-server-ad</span><span>entra-id</span><span>entra-connect</span><span>powershell</span><span>python</span><span>ms-graph</span><span>saml-2.0</span><span>oidc</span><span>nist-800-53</span></div>
+    <p style="margin:20px 0 0"><a href="https://github.com/adeshvar/IAM-Lab">View the code on GitHub ↗</a></p>
+  </header>
+
+  <section>
+    <h2>The scenario</h2>
+    <p>Financial institutions live under strict access-control requirements: least privilege, separation of duties, and audit trails for everything. This lab builds that world end to end — an on-premises Active Directory forest synced to Microsoft Entra ID via Entra Connect, with an RBAC model enforcing least privilege across five business roles, MFA and Conditional Access policies, and applications federated over SAML 2.0 and OpenID Connect (including Duo integration).</p>
+    <div class="flow">simulated HR feed
+  → PowerShell lifecycle engine (JML)
+      → Windows Server AD ⇄ Entra Connect ⇄ Microsoft Entra ID
+          → RBAC groups · Conditional Access · MFA
+          → federated apps (SAML 2.0 / OIDC / Duo)
+  → anomaly detection (PowerShell + Python, MS Graph)
+  → entitlement reports → NIST 800-53 AC evidence</div>
+  </section>
+
+  <section>
+    <h2>Automating the identity lifecycle</h2>
+    <p>The joiner–mover–leaver lifecycle runs entirely from a simulated HR feed: PowerShell provisions accounts, assigns role-based groups, moves users between roles, and deprovisions leavers. The scripts are written the way production automation should be — <strong>idempotent</strong> (safe to re-run), with <code class="mono">-WhatIf</code> dry-run support before any destructive change, and structured audit logging so every action is traceable.</p>
+  </section>
+
+  <section>
+    <h2>Detecting what shouldn't be there</h2>
+    <p>Access drifts over time, so the lab includes PowerShell and Python tooling that continuously looks for trouble:</p>
+    <ul class="clean">
+      <li><strong>Stale accounts</strong> — identities that should have been deprovisioned but weren't</li>
+      <li><strong>Privileged-group drift</strong> — memberships in admin groups that don't match the RBAC model</li>
+      <li><strong>Impossible-travel sign-ins</strong> — geographically implausible login pairs, pulled via the Microsoft Graph API</li>
+    </ul>
+    <p>Findings roll up into entitlement reports and access-review evidence mapped to NIST 800-53 AC-family controls — the artifacts an auditor would actually ask for.</p>
+  </section>
+
+  <section>
+    <h2>What this project demonstrates</h2>
+    <p>Identity is the control plane of modern infrastructure, and this lab shows fluency across all of it: directory services, hybrid sync, federation protocols, RBAC design, safe automation practices, and compliance-grade evidence. It's the reliability engineer's mindset applied to access: automate the routine, detect the drift, and leave an audit trail.</p>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 Adeshvar Mullath</span>
+    <a href="index.html">← Back to portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>

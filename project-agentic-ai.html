@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Agentic AI Assistant — Adeshvar Mullath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10141D; --panel: #161B27; --ink: #E8E6E1;
+    --muted: #8B93A7; --line: #232A3A; --accent: #8FB4D9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Figtree', sans-serif; font-size: 16.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: 'Fira Code', monospace; font-size: 12.5px; color: var(--muted); }
+  .page { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .topnav .brand { font-family: 'Fira Code', monospace; font-size: 13.5px; color: var(--muted); }
+  header { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+  .kind { font-family: 'Fira Code', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 18px; }
+  .summary { color: var(--muted); font-size: 17.5px; max-width: 56ch; }
+  .summary strong { color: var(--ink); font-weight: 500; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  .tags span { font-family: 'Fira Code', monospace; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 16px; }
+  section p { color: #B4BAC9; margin-bottom: 14px; }
+  section p:last-child { margin-bottom: 0; }
+  .flow {
+    font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin: 20px 0; overflow-x: auto; white-space: pre; line-height: 1.9;
+  }
+  footer { padding: 40px 0 64px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topnav">
+    <span class="brand">adeshvar.mullath</span>
+    <nav><a href="index.html">← Back to portfolio</a></nav>
+  </div>
+
+  <header>
+    <div class="kind">Case study · AI engineering</div>
+    <h1>Enterprise Agentic AI Assistant</h1>
+    <p class="summary">A production-grade <strong>multi-agent RAG system</strong> that lets employees ask questions in plain English and get answers grounded in enterprise documents and live database records — deployed on AWS with the same rigor as any other production service.</p>
+    <div class="tags"><span>langchain</span><span>langgraph</span><span>faiss</span><span>postgresql</span><span>aws-ecs</span><span>terraform</span><span>spring-boot</span><span>react</span><span>langsmith</span></div>
+    <p style="margin:20px 0 0"><a href="https://github.com/adeshvar/AI-Assistant">View the code on GitHub ↗</a></p>
+  </header>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Enterprise knowledge lives in two very different places: unstructured documents (policies, runbooks, internal wikis) and structured databases. Answering a real question often requires both — and neither a plain chatbot nor a SQL dashboard covers the gap. The goal was a single assistant that could reason across both sources, with answer quality that could actually be measured rather than assumed.</p>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <p>The system is built as a multi-agent graph using LangChain and LangGraph. A router agent classifies each query and dispatches it: knowledge questions go to a retrieval agent backed by a FAISS vector store of embedded enterprise documents, while data questions go to a SQL agent that translates natural language into queries against PostgreSQL. Multi-step questions chain both, with LangGraph managing state across reasoning steps.</p>
+    <div class="flow">user → API gateway (Spring Boot + TypeScript, JWT)
+        → router agent
+             ├── retrieval agent → FAISS vector store
+             └── SQL agent      → PostgreSQL
+        → response synthesis → trace dashboard (React)</div>
+    <p>Everything sits behind a JWT-secured API gateway, so the assistant inherits the organization's existing authentication rather than inventing its own.</p>
+  </section>
+
+  <section>
+    <h2>Deployment &amp; infrastructure</h2>
+    <p>The entire stack runs on AWS ECS Fargate, provisioned with Terraform — ECR for images, an ALB in front, VPC networking, and role-scoped IAM policies so each component gets least-privilege access. Infrastructure-as-code means the environment is reproducible and reviewable, not hand-built.</p>
+  </section>
+
+  <section>
+    <h2>Making quality measurable</h2>
+    <p>LLM systems fail quietly, so observability was designed in from the start. Every request produces a trace viewable in a React dashboard, and a LangSmith eval pipeline scores responses against curated test cases — turning "does it feel right?" into a regression suite that runs on every meaningful change to prompts or retrieval logic.</p>
+  </section>
+
+  <section>
+    <h2>What this project demonstrates</h2>
+    <p>End-to-end ownership of an AI system: agent orchestration and RAG design, but also the parts that make it production-grade — infrastructure as code, authentication, role-scoped access, tracing, and evaluation. The interesting engineering wasn't the model; it was everything that makes the model dependable.</p>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 Adeshvar Mullath</span>
+    <a href="index.html">← Back to portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>
